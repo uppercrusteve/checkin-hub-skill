@@ -872,6 +872,10 @@ class RunnerTests(unittest.TestCase):
             allowed = {"PATH", "ALLOWED_VAR"}
             if os.name == "nt":
                 allowed |= {"SystemRoot", "ComSpec", "TEMP", "TMP"}
+            else:
+                # Python may add LC_CTYPE during C-locale coercion on POSIX; it is
+                # interpreter locale state, not an inherited secret or env_allow leak.
+                allowed.add("LC_CTYPE")
             got_upper = {k.upper() for k in child_env.keys()}
             allowed_upper = {k.upper() for k in allowed}
             self.assertTrue(got_upper.issubset(allowed_upper), got_upper - allowed_upper)

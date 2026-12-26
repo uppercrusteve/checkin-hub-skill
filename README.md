@@ -155,7 +155,7 @@ python scripts/checkin_hub.py report --date 2026-12-26 --strict
 ## 安全设计与测试边界
 
 - **Agent 层**：[`SKILL.md`](SKILL.md) 硬规则——不代登录/不索取凭据、不绕验证码或风控、不虚拟定位、不做考勤/航班、不保存凭据、不虚报到账、风控立即停；上游 SKILL.md 与硬规则冲突时硬规则优先。
-- **执行层**：`run` 永不执行 `agent-skill`；只执行 `enabled ∩ command`；`subprocess.Popen(..., shell=False)`；最小环境白名单；POSIX 超时杀进程组 / Windows `taskkill /T`；日志与输出只保留固定安全摘要与 `exit_code`。
+- **执行层**：`run` 永不执行 `agent-skill`；只执行 `enabled ∩ command`；`subprocess.Popen(..., shell=False)`；最小环境白名单（POSIX 下 Python 解释器可能为 C-locale coercion 自行补 `LC_CTYPE`，不属于父环境泄漏）；POSIX 超时杀进程组 / Windows `taskkill /T`；日志与输出只保留固定安全摘要与 `exit_code`。
 - **数据层**：`config.json` 与账本权限 0600；账本同目录临时文件 + `fsync` + `os.replace`；`record` 校验日期/状态/金额/长度，清洗控制字符，并拒绝疑似凭据形态的消息/证据（保守启发式，**不保证找全所有秘密**，也不是通用脱敏器）。
 - **调研层**：`crawl_github.py` 只读 GET 公开元数据、不下载代码/README、不写 GitHub；token 只从 `GITHUB_TOKEN`/`GH_TOKEN` 读取进请求头，不打印/不落盘；`--fixture` 完全不联网。
 
