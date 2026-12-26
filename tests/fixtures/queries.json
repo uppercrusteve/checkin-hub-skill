@@ -1,0 +1,10 @@
+{
+  "schema": "checkin-recon.search-queries/v1",
+  "snapshot_date": "2026-12-26",
+  "notes": "离线测试用查询子集（fixture 中的仓库与数字均为合成测试数据，不对应真实仓库指标）。",
+  "queries": [
+    {"id": "q01", "query": "checkin skill", "category": "discovery"},
+    {"id": "q02", "query": "签到 skill", "category": "discovery"},
+    {"id": "q03", "query": "flight check in skill", "category": "boundary"}
+  ]
+}

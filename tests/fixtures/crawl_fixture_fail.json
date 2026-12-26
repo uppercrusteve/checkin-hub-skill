@@ -1,0 +1,32 @@
+{
+  "_comment": "离线测试 fixture：含一个成功查询、一个记录为 HTTP 403 的失败查询；q03 故意缺失以验证缺失响应也会被如实记录。",
+  "responses": {
+    "checkin skill": {
+      "total_count": 1,
+      "incomplete_results": false,
+      "items": [
+        {
+          "id": 2001,
+          "full_name": "demo-org/daily-reward-agent-skill",
+          "name": "daily-reward-agent-skill",
+          "html_url": "https://github.com/demo-org/daily-reward-agent-skill",
+          "description": "每日签到领积分 Agent Skill",
+          "stargazers_count": 4,
+          "forks_count": 0,
+          "language": "Python",
+          "license": {"spdx_id": "MIT", "key": "mit"},
+          "pushed_at": "2026-12-01T08:00:00Z",
+          "created_at": "2026-11-01T00:00:00Z",
+          "updated_at": "2026-12-02T00:00:00Z",
+          "archived": false,
+          "fork": false,
+          "topics": [],
+          "default_branch": "main"
+        }
+      ]
+    },
+    "签到 skill": {
+      "error": {"status": 403, "message": "API rate limit exceeded (fixture)"}
+    }
+  }
+}

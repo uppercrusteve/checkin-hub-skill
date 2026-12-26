@@ -1,0 +1,32 @@
+{
+  "schema": "checkin-recon.search-queries/v1",
+  "snapshot_date": "2026-12-26",
+  "api": "GitHub REST search/repositories (authenticated, read-only)",
+  "notes": "Query strings are sent verbatim to /search/repositories with per_page=30 and no explicit sort (GitHub best-match). Token is read in-process from the local secret store and never written to disk or logs.",
+  "queries": [
+    {"id": "q01", "query": "checkin skill", "category": "discovery"},
+    {"id": "q02", "query": "签到 skill", "category": "discovery"},
+    {"id": "q03", "query": "daily checkin", "category": "discovery"},
+    {"id": "q04", "query": "workbuddy checkin", "category": "discovery"},
+    {"id": "q05", "query": "bilibili checkin", "category": "discovery"},
+    {"id": "q06", "query": "每日签到 自动化", "category": "discovery"},
+    {"id": "q07", "query": "自动签到", "category": "discovery"},
+    {"id": "q08", "query": "checkin skill in:name,description", "category": "discovery"},
+    {"id": "q09", "query": "qiandao", "category": "discovery"},
+    {"id": "q10", "query": "openclaw checkin skill", "category": "discovery"},
+    {"id": "q11", "query": "agent skill 签到", "category": "discovery"},
+    {"id": "q12", "query": "trae checkin", "category": "discovery"},
+    {"id": "q13", "query": "douyin checkin", "category": "discovery"},
+    {"id": "q14", "query": "newapi checkin", "category": "discovery"},
+    {"id": "q15", "query": "hoyolab checkin", "category": "discovery"},
+    {"id": "q16", "query": "dailycheckin", "category": "discovery"},
+    {"id": "q17", "query": "workbuddy auto signin", "category": "discovery"},
+    {"id": "q18", "query": "feishu checkin", "category": "discovery"},
+    {"id": "q19", "query": "signin skill agent", "category": "discovery"},
+    {"id": "q20", "query": "flight check in skill", "category": "boundary"},
+    {"id": "q21", "query": "attendance check in skill", "category": "boundary"},
+    {"id": "q22", "query": "habit tracker skill", "category": "boundary"},
+    {"id": "q23", "query": "考勤 签到 虚拟定位", "category": "boundary"},
+    {"id": "q24", "query": "airline checkin automation", "category": "boundary"}
+  ]
+}
